@@ -1,0 +1,14 @@
+{
+  "geode": "6.1.0",
+  "gd": { "android": "2.2091" },
+  "version": "v1.0.0",
+  "id": "jadentastics-wq.friends-port",
+  "name": "Friends! (2.2091 port)",
+  "developer": "jadentastics-wq",
+  "description": "Spinning cube friends. Based on the Friends! mod by n.",
+  "settings": {
+    "friend-scale": { "name": "Friend Scale", "type": "float", "default": 1.0, "min": 0.1, "max": 2.0 },
+    "disable-in-game": { "name": "Disable In Game", "type": "bool", "default": true },
+    "disable-in-editor": { "name": "Disable In Editor", "type": "bool", "default": true }
+  }
+}
