@@ -7,10 +7,10 @@
 
 using namespace geode::prelude;
 
-// one friend: walks along the floor (or all four sides), sometimes stopping or turning
+// one friend: rolls along the floor (or all four sides), sometimes stopping or turning
 class Friend : public CCNode {
     float m_distance = 0.f, m_direction = 1.f, m_speed = 40.f;
-    float m_time = 0.f, m_wait = 0.f, m_next = 2.f, m_edge = 18.f;
+    float m_wait = 0.f, m_next = 2.f, m_edge = 18.f;
 
 public:
     static Friend* create(CCSprite* face, float scale) {
@@ -42,21 +42,20 @@ public:
             m_wait -= dt;
         } else {
             m_distance += m_direction * m_speed * dt;
-            m_time += dt;
         }
 
         auto screen = CCDirector::get()->getWinSize();
         float w = screen.width - m_edge * 2, h = screen.height - m_edge * 2;
-        float step = std::abs(std::sin(m_time * 9.f)) * 3.f; // little footsteps
-        float sway = std::sin(m_time * 9.f) * 8.f;           // waddle
+        float radius = m_edge * .85f; // used to turn them as far as they travel
+        float degrees = 57.29578f / radius;
 
         if (!Mod::get()->getSettingValue<bool>("walk-on-walls")) {
             // walk back and forth on the floor
             float d = std::fmod(m_distance, w * 2);
             if (d < 0) d += w * 2;
             float x = d < w ? d : w * 2 - d;
-            this->setPosition(ccp(m_edge + x, m_edge + step));
-            this->setRotation(sway);
+            this->setPosition(ccp(m_edge + x, m_edge));
+            this->setRotation(x * degrees); // roll along the floor
             return;
         }
 
@@ -65,13 +64,12 @@ public:
         float d = std::fmod(m_distance, around);
         if (d < 0) d += around;
         CCPoint pos;
-        float turn;
-        if (d < w) { pos = ccp(d, step); turn = 0.f; }
-        else if (d < w + h) { pos = ccp(w - step, d - w); turn = -90.f; }
-        else if (d < w * 2 + h) { pos = ccp(w - (d - w - h), h - step); turn = 180.f; }
-        else { pos = ccp(step, h - (d - w * 2 - h)); turn = 90.f; }
+        if (d < w) { pos = ccp(d, 0.f); }
+        else if (d < w + h) { pos = ccp(w, d - w); }
+        else if (d < w * 2 + h) { pos = ccp(w - (d - w - h), h); }
+        else { pos = ccp(0.f, h - (d - w * 2 - h)); }
         this->setPosition(pos + ccp(m_edge, m_edge));
-        this->setRotation(turn + sway);
+        this->setRotation(m_distance * degrees); // roll all the way around
     }
 };
 
