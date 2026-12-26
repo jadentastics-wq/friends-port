@@ -40,18 +40,20 @@ public:
     }
 };
 
-// add four difficulty face friends
+// add the difficulty face friends
 static void addFriends(CCNode* parent) {
     // Easy, Normal, Hard, Harder, Insane, Demon
     char const* faces[] = {
-        "difficulty_01_btn_001.png", "difficulty_02_btn_001.png",
-        "difficulty_03_btn_001.png", "difficulty_04_btn_001.png",
-        "difficulty_05_btn_001.png", "difficulty_06_btn_001.png"
+        "diffIcon_01_btn_001.png", "diffIcon_02_btn_001.png",
+        "diffIcon_03_btn_001.png", "diffIcon_04_btn_001.png",
+        "diffIcon_05_btn_001.png", "diffIcon_06_btn_001.png"
     };
     auto screen = CCDirector::get()->getWinSize();
     float scale = Mod::get()->getSettingValue<double>("friend-scale");
 
-    for (int i = 0; i < 4; i++) {
+    int count = static_cast<int>(Mod::get()->getSettingValue<int64_t>("friends-count"));
+
+    for (int i = 0; i < count; i++) {
         auto face = CCSprite::createWithSpriteFrameName(faces[std::rand() % 6]);
         if (!face) continue;
         face->setScale(scale);
